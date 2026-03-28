@@ -1,0 +1,18 @@
+{
+  "name": "nestjs-microservices-starter",
+  "version": "1.0.0",
+  "description": "Production-ready NestJS microservices architecture with API Gateway, JWT auth, and TCP transport",
+  "author": "Pablo Valverde <contacto@pablov.dev>",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "cd api-gateway && npm install && cd ../auth-service && npm install && cd ../users-service && npm install",
+    "build:all": "cd api-gateway && npm run build && cd ../auth-service && npm run build && cd ../users-service && npm run build",
+    "dev": "concurrently \"cd users-service && npm run start:dev\" \"cd auth-service && npm run start:dev\" \"cd api-gateway && npm run start:dev\"",
+    "test:all": "cd api-gateway && npm run test && cd ../auth-service && npm run test && cd ../users-service && npm run test",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
